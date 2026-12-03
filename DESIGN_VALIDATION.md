@@ -1,0 +1,15 @@
+# Référence graphique validée — 2026-12-03
+
+Validation explicite de Cyril : « Parfait je valide » après présentation de la maquette générée du cockpit CFI U14-U19.
+
+Référence visuelle : ui_dashboard_for_a_football_coaching_training_app.png (pièce jointe ChatGPT, identifiant file_00000000aee0821089ebd700d8c54aea). La copie binaire dans GitHub reste à effectuer ; cette référence textuelle ne garantit pas sa disponibilité future.
+
+- Bandeau photographique : footballeurs de 15–16 ans en cercle, maillots bleus, composition sportive sans drapeau tricolore.
+- Identité bleu nuit, bleu France, blanc, accents rouges.
+- Icône carrée arrondie CFI U14-U19, ballon et mouvement graphique, sans logo officiel FFF.
+- Navigation à pictogrammes, onglet actif rouge, cartes claires, titres bleu nuit.
+- Typographies Instrument Sans et Plus Jakarta Sans.
+- Adapter au smartphone et à la tablette sans supprimer les fonctionnalités existantes.
+- Préserver les données, OAuth Google Sheets et la logique du cockpit.
+
+Statut : maquette validée, intégration HTML/CSS et assets non encore réalisée ni testée. Prochaine action : intégrer les éléments graphiques et vérifier le rendu et les régressions.
