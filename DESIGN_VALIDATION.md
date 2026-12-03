@@ -13,3 +13,8 @@ Référence visuelle : ui_dashboard_for_a_football_coaching_training_app.png (pi
 - Préserver les données, OAuth Google Sheets et la logique du cockpit.
 
 Statut : maquette validée, intégration HTML/CSS et assets non encore réalisée ni testée. Prochaine action : intégrer les éléments graphiques et vérifier le rendu et les régressions.
+
+## État de reprise
+- Maquette originale sauvegardée dans la bibliothèque personnelle : /CFI-maquette-validee-2026-12-03.png (libfile_bc42454d21508191b5064965397fcab2).
+- CSS intégré dans index.html ; icône SVG redessinée d’après la maquette ; cache PWA renouvelé.
+- Bandeau photographique non intégré : transfert binaire vers GitHub non réalisé. Rendu et OAuth non testés.
