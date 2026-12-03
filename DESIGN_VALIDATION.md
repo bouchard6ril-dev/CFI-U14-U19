@@ -21,3 +21,6 @@ Statut : maquette validée, intégration HTML/CSS et assets non encore réalisé
 
 ## Contrainte d’architecture — 2026-12-03
 Supabase est explicitement interdit pour CFI U14-U19. Conserver GitHub Pages et Google Sheets. Hop ! est uniquement une référence UX : connexion persistante et synchronisation automatique. Étudier une solution Google native sécurisée, sans secret OAuth dans le dépôt public. Ne pas modifier Hop !. Authentification persistante et synchronisation automatique restent à implémenter et tester.
+
+## Synchronisation Google — état 2026-12-03
+Commit b19e6217b7b6b825ec5ca50400b9ccb2f5c5686b : OAuth Google côté navigateur, tentative de reconnexion silencieuse à l’ouverture, lecture Sheets toutes les 15 s au premier plan et au retour réseau, écriture existante conservée. Aucun Supabase. Limite : renouvellement durable non acquis, expiration du jeton nécessite une nouvelle autorisation si Google ne permet pas la reconnexion silencieuse. Tests réels iOS/Mac et configuration OAuth restent à vérifier.
