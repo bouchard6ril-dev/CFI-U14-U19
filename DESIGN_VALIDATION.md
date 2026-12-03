@@ -18,3 +18,6 @@ Statut : maquette validée, intégration HTML/CSS et assets non encore réalisé
 - Maquette originale sauvegardée dans la bibliothèque personnelle : /CFI-maquette-validee-2026-12-03.png (libfile_bc42454d21508191b5064965397fcab2).
 - CSS intégré dans index.html ; icône SVG redessinée d’après la maquette ; cache PWA renouvelé.
 - Bandeau photographique non intégré : transfert binaire vers GitHub non réalisé. Rendu et OAuth non testés.
+
+## Contrainte d’architecture — 2026-12-03
+Supabase est explicitement interdit pour CFI U14-U19. Conserver GitHub Pages et Google Sheets. Hop ! est uniquement une référence UX : connexion persistante et synchronisation automatique. Étudier une solution Google native sécurisée, sans secret OAuth dans le dépôt public. Ne pas modifier Hop !. Authentification persistante et synchronisation automatique restent à implémenter et tester.
