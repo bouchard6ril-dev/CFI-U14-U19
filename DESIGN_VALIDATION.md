@@ -24,3 +24,6 @@ Supabase est explicitement interdit pour CFI U14-U19. Conserver GitHub Pages et 
 
 ## Synchronisation Google — état 2026-12-03
 Commit b19e6217b7b6b825ec5ca50400b9ccb2f5c5686b : OAuth Google côté navigateur, tentative de reconnexion silencieuse à l’ouverture, lecture Sheets toutes les 15 s au premier plan et au retour réseau, écriture existante conservée. Aucun Supabase. Limite : renouvellement durable non acquis, expiration du jeton nécessite une nouvelle autorisation si Google ne permet pas la reconnexion silencieuse. Tests réels iOS/Mac et configuration OAuth restent à vérifier.
+
+## État du 03/12/2026 — 22h31
+Photographie issue de la maquette validée intégrée en WebP dans index.html (version compressée 300 px). Classeur canonique préconfiguré : 1ayQVmiIaTvjThYLTQrNR6DZVu-gfshaoEavCiFZ4hOA. Logo et titre alignés par grille. Commit 9b573146ced8fa8e39ce7f7ba1ba5e02f908a7c9. Syntaxe JS vérifiée. Client OAuth dédié et renouvellement durable non vérifiés ; tests réels et rendu à valider. Aucun Supabase.
