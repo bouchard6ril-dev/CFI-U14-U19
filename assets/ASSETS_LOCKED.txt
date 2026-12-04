@@ -1,0 +1,4 @@
+Trois originaux validés, sans régénération. Dérivés PWA redimensionnés.
+logo-principal.png: (2172, 724), RGBA, SHA256 3ea51ca6b1a02706b61309058c298e0777246d32232bd763dadc8afd5ecb3160
+icone-kompte.png: (1254, 1254), RGBA, SHA256 a38acc1bf4f2c4e54b5a9a4e220a9b39695566785890a5f4bea8770f8f8be1e8
+icone-k-mangue.png: (1254, 1254), RGBA, SHA256 dccba5eb3ea46bcb2b634afcb86a7e0aed5cd3253e5ea0419b83bb8d511a04fc
