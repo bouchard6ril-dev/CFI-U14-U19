@@ -1,10 +1,10 @@
 const CFI_ID = "1ayQVmiIaTvjThYLTQrNR6DZVu-gfshaoEavCiFZ4hOA";
-const CFI_TABS = ["Parcours","Activites","Ressources","Themes","Competences","Revisions"];
+const CFI_TABS = ["Parcours","Activites","Ressources","Themes","Competences","Revisions","Fiches"];
 function doGet(){return HtmlService.createHtmlOutputFromFile("Index").setTitle("CFI U14-U19").addMetaTag("viewport","width=device-width, initial-scale=1");}
 function cfiApi(path,method,body){
   const ss=SpreadsheetApp.openById(CFI_ID);
   function values(range){return ss.getRange(range).getDisplayValues().map(row=>{while(row.length&&row[row.length-1]==="")row.pop();return row;});}
-  if(method==="GET"&&path.indexOf("/values:batchGet?")===0)return {valueRanges:CFI_TABS.map(n=>({values:values(n+"!A1:K"+Math.max(1,ss.getSheetByName(n).getLastRow()))}))};
+  if(method==="GET"&&path.indexOf("/values:batchGet?")===0)return {valueRanges:CFI_TABS.map(n=>({values:values(n+"!A1:"+(n==="Fiches"?"G":"K")+Math.max(1,ss.getSheetByName(n).getLastRow()))}))};
   const range=decodeURIComponent(path.split("?")[0].replace(/^\/values\//,""));
   if(method==="GET"&&/^Revisions!A(\d+):H\1$/.test(range))return {values:values(range)};
   if(method!=="PUT"||! /^(Activites!F(\d+):G\2|Competences!D\d+|Revisions!F(\d+):H\3)$/.test(range))throw Error("Opération interdite");
