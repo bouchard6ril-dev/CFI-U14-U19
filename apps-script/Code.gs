@@ -1,6 +1,6 @@
 const CFI_ID = "1ayQVmiIaTvjThYLTQrNR6DZVu-gfshaoEavCiFZ4hOA";
 const CFI_TABS = ["Parcours","Activites","Ressources","Themes","Competences","Revisions","Fiches"];
-function doGet(){return HtmlService.createHtmlOutputFromFile("Index").setTitle("CFI U14-U19").addMetaTag("viewport","width=device-width, initial-scale=1");}
+function doGet(){return HtmlService.createHtmlOutputFromFile("Index").setTitle("CFI U14-U19").addMetaTag("viewport","width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no");}
 function cfiApi(path,method,body){
   const ss=SpreadsheetApp.openById(CFI_ID);
   function values(range){return ss.getRange(range).getDisplayValues().map(row=>{while(row.length&&row[row.length-1]==="")row.pop();return row;});}
