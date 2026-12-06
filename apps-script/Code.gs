@@ -5,6 +5,18 @@ function cfiApi(path,method,body){
   const ss=SpreadsheetApp.openById(CFI_ID);
   function values(range){return ss.getRange(range).getDisplayValues().map(row=>{while(row.length&&row[row.length-1]==="")row.pop();return row;});}
   if(method==="GET"&&path.indexOf("/values:batchGet?")===0)return {valueRanges:CFI_TABS.map(n=>({values:values(n+"!A1:"+(n==="Fiches"?"G":"K")+Math.max(1,ss.getSheetByName(n).getLastRow()))}))};
+  if(method==="POST"&&path==="/sjt/results"){
+    const p=JSON.parse(body);
+    if(!p||typeof p.id!=="string"||! /^[a-zA-Z0-9-]{16,80}$/.test(p.id)||!Array.isArray(p.decisions)||p.decisions.length!==22||p.decisions.some(d=>!d||!Number.isInteger(d.caseId)||d.caseId<0||d.caseId>10||![0,1].includes(d.stage)||![0,1,2].includes(d.choice))||new Set(p.decisions.map(d=>d.caseId+":"+d.stage)).size!==22)throw Error("Résultat SJT invalide");
+    const lock=LockService.getScriptLock();lock.waitLock(10000);
+    try{
+      let sh=ss.getSheetByName("Resultats_SJT");
+      if(!sh){sh=ss.insertSheet("Resultats_SJT");sh.appendRow(["Session","Date","Version","Thème","Décisions privilégiées","Total","Détail JSON"]);sh.setFrozenRows(1);}
+      if(sh.getLastRow()>1&&sh.getRange(2,1,sh.getLastRow()-1,1).createTextFinder(p.id).matchEntireCell(true).findNext())return {saved:true,id:p.id};
+      sh.appendRow([p.id,new Date(),"4.2","T02",p.decisions.filter(d=>d.choice===0).length,22,JSON.stringify(p.decisions.map(d=>({caseId:d.caseId,stage:d.stage,choice:d.choice})))]);
+      SpreadsheetApp.flush();return {saved:true,id:p.id};
+    }finally{lock.releaseLock();}
+  }
   const range=decodeURIComponent(path.split("?")[0].replace(/^\/values\//,""));
   if(method==="GET"&&/^Revisions!A(\d+):H\1$/.test(range))return {values:values(range)};
   if(method!=="PUT"||! /^(Activites!F(\d+):G\2|Competences!D\d+|Revisions!F(\d+):H\3)$/.test(range))throw Error("Opération interdite");
