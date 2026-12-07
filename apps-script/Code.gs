@@ -5,6 +5,14 @@ function cfiApi(path,method,body){
   const ss=SpreadsheetApp.openById(CFI_ID);
   function values(range){return ss.getRange(range).getDisplayValues().map(row=>{while(row.length&&row[row.length-1]==="")row.pop();return row;});}
   if(method==="GET"&&path.indexOf("/values:batchGet?")===0)return {valueRanges:CFI_TABS.map(n=>({values:values(n+"!A1:"+(n==="Fiches"?"G":"K")+Math.max(1,ss.getSheetByName(n).getLastRow()))}))};
+  if(method==="GET"&&/^\/sjt\/results\/[a-zA-Z0-9-]{16,80}$/.test(path)){
+    const id=path.split("/").pop(),sh=ss.getSheetByName("Resultats_SJT");
+    if(!sh||sh.getLastRow()<2)return {saved:false,id:id};
+    const cell=sh.getRange(2,1,sh.getLastRow()-1,1).createTextFinder(id).matchEntireCell(true).findNext();
+    if(!cell)return {saved:false,id:id};
+    const row=sh.getRange(cell.getRow(),1,1,7).getDisplayValues()[0];
+    return {saved:true,id:row[0],score:Number(row[4]),total:Number(row[5]),decisions:JSON.parse(row[6])};
+  }
   if(method==="POST"&&path==="/sjt/results"){
     const p=JSON.parse(body);
     if(!p||typeof p.id!=="string"||! /^[a-zA-Z0-9-]{16,80}$/.test(p.id)||!Array.isArray(p.decisions)||p.decisions.length!==22||p.decisions.some(d=>!d||!Number.isInteger(d.caseId)||d.caseId<0||d.caseId>10||![0,1].includes(d.stage)||![0,1,2].includes(d.choice))||new Set(p.decisions.map(d=>d.caseId+":"+d.stage)).size!==22)throw Error("Résultat SJT invalide");
