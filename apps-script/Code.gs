@@ -5,6 +5,13 @@ function cfiApi(path,method,body){
   const ss=SpreadsheetApp.openById(CFI_ID);
   function values(range){return ss.getRange(range).getDisplayValues().map(row=>{while(row.length&&row[row.length-1]==="")row.pop();return row;});}
   if(method==="GET"&&path.indexOf("/values:batchGet?")===0)return {valueRanges:CFI_TABS.map(n=>({values:values(n+"!A1:"+(n==="Fiches"?"G":"K")+Math.max(1,ss.getSheetByName(n).getLastRow()))}))};
+  if(method==="GET"&&path==="/sjt/summary"){
+    const sh=ss.getSheetByName("Resultats_SJT");
+    if(!sh||sh.getLastRow()<2)return {count:0,latest:null};
+    const data=sh.getRange(2,1,sh.getLastRow()-1,7).getDisplayValues().filter(r=>r[0]&&r[3]==="T02"&&Number(r[5])===22);
+    const last=data[data.length-1];
+    return {count:data.length,latest:last?{date:last[1],score:Number(last[4]),total:Number(last[5])}:null};
+  }
   if(method==="GET"&&/^\/sjt\/results\/[a-zA-Z0-9-]{16,80}$/.test(path)){
     const id=path.split("/").pop(),sh=ss.getSheetByName("Resultats_SJT");
     if(!sh||sh.getLastRow()<2)return {saved:false,id:id};
