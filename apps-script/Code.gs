@@ -17,6 +17,23 @@ function cfiApi(path,method,body){
       SpreadsheetApp.flush();return {saved:true,id:p.id};
     }finally{lock.releaseLock();}
   }
+  if(method==="POST"&&path==="/reviews/record"){
+    const p=JSON.parse(body);
+    if(!p||!Number.isInteger(p.row)||p.row<2||typeof p.id!=="string"||typeof p.ok!=="boolean"||!/^\d{4}-\d{2}-\d{2}$/.test(p.date))throw Error("Révision invalide");
+    const lock=LockService.getScriptLock();lock.waitLock(10000);
+    try{
+      const sh=ss.getSheetByName("Revisions");
+      if(p.row>sh.getLastRow())throw Error("Ligne invalide");
+      const v=sh.getRange(p.row,1,1,8).getDisplayValues()[0];
+      if(v[0]!==p.id)throw Error("La banque a changé. Recharge avant de continuer.");
+      const previous=Number(String(v[7]||"").split(":")[1])||0;
+      const level=p.ok?Math.min(5,Math.max(0,previous)+1):0;
+      const d=new Date(p.date+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+[1,2,4,7,14,30][level]);
+      const result=[p.date,d.toISOString().slice(0,10),(p.ok?"Acquis":"À revoir")+":"+level];
+      sh.getRange(p.row,6,1,3).setValues([result]);SpreadsheetApp.flush();
+      return {saved:true,values:result};
+    }finally{lock.releaseLock();}
+  }
   const range=decodeURIComponent(path.split("?")[0].replace(/^\/values\//,""));
   if(method==="GET"&&/^Revisions!A(\d+):H\1$/.test(range))return {values:values(range)};
   if(method!=="PUT"||! /^(Activites!F(\d+):G\2|Competences!D\d+|Revisions!F(\d+):H\3)$/.test(range))throw Error("Opération interdite");
